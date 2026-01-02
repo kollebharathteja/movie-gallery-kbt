@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movies</title>
+    <style>
+        
+        body {
+            background: #120f0f;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+        h2 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 1s ease;
+}
+        .movies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px,1fr));
+            gap: 10px;
+            padding: 100px;
+        }
+        img {
+            width: 300px;
+            height: 350px;
+            cursor: pointer;
+            border-radius: 20px;
+        }
+        .movies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+    justify-items: center;
+}
+
+@media (max-width: 900px) {
+    .movies {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .movies {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+.movies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 images per row */
+    gap: 20px;
+    padding: 20px;
+    justify-items: center;
+}
+footer {
+    background: #1f1f1f;
+    padding: 15px;
+    text-align: center;
+}
+
+.footer-name {
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.footer-name .full {
+    display: none;
+    color: gold;
+    font-weight: bold;
+}
+
+.footer-name .short {
+    color: #aaa;
+}
+
+/* Hover Effect */
+.footer-name:hover .short {
+    display: none;
+}
+
+.footer-name:hover .full {
+    display: inline;
+}
+.movies img {
+    transition: 0.3s ease;
+    filter: brightness(80%);
+}
+
+/* When mouse goes near image */
+.movies img:hover {
+    filter: brightness(120%);
+    transform: scale(1.05);
+}
+    </style>
+</head>
+<body>
+
+<h2>Movie Gallery</h2>
+
+<div class="movies">
+    <img src="https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767361025/cnJyX3l0ZXFrbA==/drilldown" onclick="openMovie(0)">
+    <img src="https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767361929/YmFodWJhbGlfaHR5Y2Rl/drilldown" onclick="openMovie(1)">
+    <img src="https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767362024/cHVzaHBhX3ZzYW1mOA==/drilldown" onclick="openMovie(2)">
+    <img src="https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767364822/a2dmX2ljZ3p2Zw==/drilldown" onclick="openMovie(3)">
+    <img src="https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767365384/c2FsYWFyX2U5aHFiaQ==/drilldown" onclick="openMovie(4)">
+    <img src="https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767365797/YW5pbWFsX2VleHI3cw==/drilldown" onclick="openMovie(5)">
+</div>
+
+<script>
+const movies = [
+    {
+        name: "RRR",
+        hero: "Ram Charan",
+        heroine: "Alia Bhatt",
+        rating: "4.8",
+        budget: "₹550 Crores",
+        heroImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767361437/cmFtX3U3MTk3cg==/drilldown",
+        heroineImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767361447/YWxpYV96cHRkZWs=/drilldown"
+    },
+    {
+        name: "Bahubali",
+        hero: "Prabhas",
+        heroine: "Anushka",
+        rating: "4.9",
+        budget: "₹450 Crores",
+        heroImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767362227/cHJhYmFzX2h4bXByZA==/drilldown",
+        heroineImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767362242/YW51c2hrYV94NXYxM3I=/drilldown"
+    },
+    {
+        name: "Pushpa",
+        hero: "Allu Arjun",
+        heroine: "Rashmika",
+        rating: "4.5",
+        budget: "₹200 Crores",
+        heroImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767362455/YWFfeG9zaW5y/drilldown",
+        heroineImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767362467/c3JpdmFsbGlfam56d3c4/drilldown"
+    },
+    {
+        name: "KGF",
+        hero: "Yash",
+        heroine: "Srinidhi",
+        rating: "4.7",
+        budget: "₹100 Crores",
+        heroImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767364847/eWVzaF9qbndiY2E=/drilldown",
+        heroineImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767364838/a2dmX2hlcm9pbmVfaXFsYzdz/drilldown"
+    },
+     {
+        name: "Salaar",
+        hero: "Prabhas",
+        heroine: "Shruti Haasan",
+        rating: "4.6",
+        budget: "₹400 Crores",
+        heroImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767365396/c2FsYWFycHJhYmFzX3ljYTB4dw==/drilldown",
+        heroineImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767365407/c2FsYWFyX3NydXRoaV9teGIyc2U=/drilldown"
+    },
+     {
+        name: "Animal",
+        hero: "Ranbir Kapoor",
+        heroine: "Rashmika Mandanna",
+        rating: "4.6",
+        budget: "₹250 Crores",
+        heroImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767365804/YW5pbWFsX2hlcm9fd2cyYmVm/drilldown",
+        heroineImg: "https://res-console.cloudinary.com/dprun8bhl/thumbnails/v1/image/upload/v1767365814/YW5pbWFsaGVyb2luZV92d2JobTQ=/drilldown"
+    },
+    
+];
+
+function openMovie(i) {
+    const m = movies[i];
+    const url =
+      `movie-details.html?name=${encodeURIComponent(m.name)}
+      &hero=${encodeURIComponent(m.hero)}
+      &heroine=${encodeURIComponent(m.heroine)}
+      &rating=${m.rating}
+      &budget=${encodeURIComponent(m.budget)}
+      &heroImg=${encodeURIComponent(m.heroImg)}
+      &heroineImg=${encodeURIComponent(m.heroineImg)}`;
+
+    window.location.href = url;
+}
+const colors = ["#ff5252", "#ff9800", "#4caf50", "#2196f3", "#e91e63"];
+let i = 0;
+
+setInterval(() => {
+    document.querySelector("h2").style.color = colors[i];
+    i = (i + 1) % colors.length;
+}, 5000)
+
+</script>
+<footer> <p class="footer-name">
+        <span class="short"> © KBT</span>
+        <span class="full"> © King Bharath Teja</span>
+    </p> </footer>
+
+</body>
+</html>
